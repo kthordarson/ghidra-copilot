@@ -23,7 +23,7 @@ import ghidra.program.model.symbol.SymbolTable;
  */
 final class ReferenceTool {
 
-	private static final int DEFAULT_LIMIT = 200;
+	private static final int DEFAULT_LIMIT = 300;
 	private static final int MAX_LIMIT = 500;
 
 	private final CopilotToolContext context;
@@ -38,7 +38,7 @@ final class ReferenceTool {
 		@ToolParam(description = "Hexadecimal address that should be the reference destination.",
 			required = true)
 		String addressText,
-		@ToolParam(description = "Maximum number of rows to return (default 200, max 500).")
+		@ToolParam(description = "Maximum number of rows to return (default 300, max 500).")
 		Integer maxResults) {
 		return context.withCurrentProgram(program -> doReferencesToAddress(program, addressText, maxResults));
 	}
@@ -49,7 +49,7 @@ final class ReferenceTool {
 		@ToolParam(description = "Hexadecimal address that is the source of the references.",
 			required = true)
 		String addressText,
-		@ToolParam(description = "Maximum number of rows to return (default 200, max 500).")
+		@ToolParam(description = "Maximum number of rows to return (default 300, max 500).")
 		Integer maxResults) {
 		return context.withCurrentProgram(program -> doReferencesFromAddress(program, addressText, maxResults));
 	}
@@ -119,7 +119,7 @@ final class ReferenceTool {
 			return ToolResult.success("No symbols found matching \"" + symbolName + "\".");
 		}
 
-		int limit = context.normalizeLimit(maxResults, 50, 200);
+		int limit = context.normalizeLimit(maxResults, 300, 500);
 		List<String> rows = new ArrayList<>();
 		for (Symbol symbol : matches) {
 			rows.add("[Symbol] " + symbol.getName(true) + " @ " + context.formatAddress(symbol.getAddress()));
@@ -163,7 +163,7 @@ final class ReferenceTool {
 				if (symbol.getName() != null && symbol.getName().toLowerCase(Locale.ROOT).contains(lowered)) {
 					matches.add(symbol);
 				}
-				if (matches.size() >= 25) {
+				if (matches.size() >= 250) {
 					break;
 				}
 			}

@@ -71,7 +71,7 @@ final class ProgramMetadataTool {
 		boolean truncated = false;
 		FunctionManager functionManager = program.getFunctionManager();
 		while (iterator.hasNext()) {
-			if (count >= 10) {
+			if (count >= 50) {
 				truncated = true;
 				break;
 			}
