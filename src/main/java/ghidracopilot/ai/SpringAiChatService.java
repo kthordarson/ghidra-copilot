@@ -86,6 +86,8 @@ public class SpringAiChatService implements ChatService {
 				ToolExecutionResult executionResult = executeToolsWithRecovery(prompt, chatResponse, request,
 						assistantMessage);
 
+				notifyCompletion(request, assistantMessage, executionResult);
+
 				prompt = new Prompt(executionResult.conversationHistory(), toolOptions);
 				checkCancelled();
 				chatResponse = callWithRetry(prompt);
