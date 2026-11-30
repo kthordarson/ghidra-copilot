@@ -231,10 +231,14 @@ public final class SpringAiChatServiceFactory {
 			options.setModel(modelName);
 		}
 
-		ChatModel chatModel = AzureOpenAiChatModel.builder()
+		ChatModel chatCompletionsModel = AzureOpenAiChatModel.builder()
 				.openAIClientBuilder(clientBuilder)
 				.defaultOptions(options)
 				.build();
+		// Some deployments (e.g. gpt-6.2-astra) reject function tools on /chat/completions;
+		// fall back to the Responses API automatically when Azure says so.
+		ChatModel chatModel = new AzureAutoFallbackChatModel(chatCompletionsModel,
+			() -> new AzureResponsesChatModel(endpoint, apiKey, deployment, settings.azureReasoningEffort()));
 		return new ProviderModelContext(chatModel, modelName, deployment, modelName);
 	}
 
