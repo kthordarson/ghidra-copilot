@@ -23,7 +23,7 @@ import ghidra.program.model.symbol.ReferenceManager;
  */
 final class DataUsageTool {
 
-	private static final int DEFAULT_LIMIT = 100;
+	private static final int DEFAULT_LIMIT = 200;
 	private static final int MAX_LIMIT = 500;
 
 	private final CopilotToolContext context;
@@ -45,7 +45,7 @@ final class DataUsageTool {
 	ToolResult dataReferencesFromAddress(
 		@ToolParam(description = "Hexadecimal address that is the source of the data references.", required = true)
 		String addressText,
-		@ToolParam(description = "Maximum number of rows to return (default 100, max 500).")
+		@ToolParam(description = "Maximum number of rows to return (default 200, max 500).")
 		Integer maxResults) {
 		return context.withCurrentProgram(program -> doDataReferencesFromAddress(program, addressText, maxResults));
 	}

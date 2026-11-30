@@ -19,8 +19,8 @@ import ghidra.util.task.TaskMonitor;
  */
 final class CallGraphTool {
 
-	private static final int DEFAULT_LIMIT = 25;
-	private static final int MAX_LIMIT = 200;
+	private static final int DEFAULT_LIMIT = 250;
+	private static final int MAX_LIMIT = 500;
 
 	private final CopilotToolContext context;
 
@@ -33,9 +33,9 @@ final class CallGraphTool {
 	ToolResult describeCallGraph(
 		@ToolParam(description = "Hexadecimal address within the target function.", required = true)
 		String addressText,
-		@ToolParam(description = "Maximum number of callers to include (default 25, max 200).")
+		@ToolParam(description = "Maximum number of callers to include (default 250, max 500).")
 		Integer maxCallers,
-		@ToolParam(description = "Maximum number of callees to include (default 25, max 200).")
+		@ToolParam(description = "Maximum number of callees to include (default 250, max 500).")
 		Integer maxCallees) {
 		return context.withCurrentProgram(
 			program -> doDescribeCallGraph(program, addressText, maxCallers, maxCallees));

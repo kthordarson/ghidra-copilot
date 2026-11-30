@@ -27,7 +27,7 @@ import ghidracopilot.ai.tools.results.ListItemsResult.Item;
  */
 final class SymbolSearchTool {
 
-	private static final int DEFAULT_LIMIT = 100;
+	private static final int DEFAULT_LIMIT = 300;
 	private static final int MAX_LIMIT = 500;
 
 	private final CopilotToolContext context;
@@ -41,7 +41,7 @@ final class SymbolSearchTool {
 	ToolResult listStrings(
 		@ToolParam(description = "Optional case-insensitive substring to match within each string.")
 		String contains,
-		@ToolParam(description = "Maximum number of rows to return (default 100, max 500).")
+		@ToolParam(description = "Maximum number of rows to return (default 300, max 500).")
 		Integer maxResults) {
 		return context.withCurrentProgram(program -> doListStrings(program, contains, maxResults));
 	}
@@ -51,7 +51,7 @@ final class SymbolSearchTool {
 	ToolResult listFunctions(
 		@ToolParam(description = "Optional case-insensitive substring to match within function names.")
 		String nameContains,
-		@ToolParam(description = "Maximum number of rows to return (default 100, max 500).")
+		@ToolParam(description = "Maximum number of rows to return (default 300, max 500).")
 		Integer maxResults) {
 		return context.withCurrentProgram(program -> doListFunctions(program, nameContains, maxResults));
 	}
@@ -61,7 +61,7 @@ final class SymbolSearchTool {
 	ToolResult listImports(
 		@ToolParam(description = "Optional case-insensitive substring to match within import names.")
 		String nameContains,
-		@ToolParam(description = "Maximum number of rows to return (default 100, max 500).")
+		@ToolParam(description = "Maximum number of rows to return (default 300, max 500).")
 		Integer maxResults) {
 		return context.withCurrentProgram(program -> doListImports(program, nameContains, maxResults));
 	}
@@ -71,7 +71,7 @@ final class SymbolSearchTool {
 	ToolResult listExports(
 		@ToolParam(description = "Optional case-insensitive substring to match within export names.")
 		String nameContains,
-		@ToolParam(description = "Maximum number of rows to return (default 100, max 500).")
+		@ToolParam(description = "Maximum number of rows to return (default 300, max 500).")
 		Integer maxResults) {
 		return context.withCurrentProgram(program -> doListExports(program, nameContains, maxResults));
 	}
@@ -81,7 +81,7 @@ final class SymbolSearchTool {
 	ToolResult listLabels(
 		@ToolParam(description = "Optional case-insensitive substring to match within label names.")
 		String nameContains,
-		@ToolParam(description = "Maximum number of rows to return (default 100, max 500).")
+		@ToolParam(description = "Maximum number of rows to return (default 300, max 500).")
 		Integer maxResults) {
 		return context.withCurrentProgram(program -> doListSymbols(program, nameContains, maxResults, SymbolType.LABEL));
 	}
@@ -91,7 +91,7 @@ final class SymbolSearchTool {
 	ToolResult listNamespaces(
 		@ToolParam(description = "Optional case-insensitive substring to match within namespace names.")
 		String nameContains,
-		@ToolParam(description = "Maximum number of rows to return (default 100, max 500).")
+		@ToolParam(description = "Maximum number of rows to return (default 300, max 500).")
 		Integer maxResults) {
 		return context.withCurrentProgram(program -> doListSymbols(program, nameContains, maxResults, SymbolType.NAMESPACE));
 	}
@@ -101,7 +101,7 @@ final class SymbolSearchTool {
 	ToolResult listClasses(
 		@ToolParam(description = "Optional case-insensitive substring to match within class names.")
 		String nameContains,
-		@ToolParam(description = "Maximum number of rows to return (default 100, max 500).")
+		@ToolParam(description = "Maximum number of rows to return (default 300, max 500).")
 		Integer maxResults) {
 		return context.withCurrentProgram(program -> doListSymbols(program, nameContains, maxResults, SymbolType.CLASS));
 	}

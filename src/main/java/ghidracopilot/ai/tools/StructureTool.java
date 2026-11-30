@@ -61,7 +61,7 @@ final class StructureTool implements MutationTool {
 		description = "List structs in the Datatypes tree, optionally restricted to a category and limited in count.")
 	ToolResult listStructs(
 		@ToolParam(description = "Optional category path prefix (e.g., '/MyTypes') to filter results.") String categoryPath,
-		@ToolParam(description = "Maximum results to return (default 100).") Integer maxResults) {
+		@ToolParam(description = "Maximum results to return (default 300).") Integer maxResults) {
 		return context.withCurrentProgram(program -> doListStructs(program, categoryPath, maxResults));
 	}
 
@@ -391,7 +391,7 @@ final class StructureTool implements MutationTool {
 	}
 
 	private ToolResult doListStructs(Program program, String categoryPathText, Integer maxResults) {
-		int limit = context.normalizeLimit(maxResults, 100, 1000);
+		int limit = context.normalizeLimit(maxResults, 300, 1000);
 		CategoryPath restrict = parseCategoryPath(categoryPathText);
 		String restrictPath = restrict.getPath();
 		boolean hasRestriction = !(CategoryPath.ROOT.equals(restrict) && (categoryPathText == null || categoryPathText.isBlank()));
