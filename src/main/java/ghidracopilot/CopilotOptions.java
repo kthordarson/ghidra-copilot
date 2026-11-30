@@ -21,6 +21,8 @@ public final class CopilotOptions {
 	public static final String OPTION_AZURE_ENDPOINT = "Azure OpenAI Endpoint";
 	public static final String OPTION_AZURE_DEPLOYMENT = "Azure OpenAI Deployment";
 	public static final String OPTION_AZURE_MODEL = "Azure OpenAI Model";
+	public static final String OPTION_AZURE_API = "Azure OpenAI API";
+	public static final String OPTION_AZURE_REASONING_EFFORT = "Azure OpenAI Reasoning Effort";
 
 	public static final String OPTION_ANTHROPIC_API_KEY = "Anthropic API Key";
 	public static final String OPTION_ANTHROPIC_MODEL = "Anthropic Model";
@@ -36,6 +38,10 @@ public final class CopilotOptions {
 	public static final String DEFAULT_OLLAMA_MODEL = "llama3.1";
 	public static final String DEFAULT_ANTHROPIC_MODEL = "claude-sonnet-4-20250514";
 	public static final String DEFAULT_COPILOT_MODEL = "claude-sonnet-4";
+	/** Azure API values: "chat-completions" (default) or "responses". */
+	public static final String AZURE_API_CHAT_COMPLETIONS = "chat-completions";
+	public static final String AZURE_API_RESPONSES = "responses";
+	public static final String DEFAULT_AZURE_API = AZURE_API_CHAT_COMPLETIONS;
 
 	private CopilotOptions() {
 		// Utility class

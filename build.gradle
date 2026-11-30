@@ -95,6 +95,8 @@ dependencies {
 	implementation "com.fifesoft:rsyntaxtextarea:3.3.4"
 
 	testImplementation "org.junit.jupiter:junit-jupiter:5.11.0"
+	// Gradle 9 no longer provides the JUnit Platform launcher implicitly.
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.11.0"
 }
 
 // Preserve parameter names at runtime for reflective tool introspection

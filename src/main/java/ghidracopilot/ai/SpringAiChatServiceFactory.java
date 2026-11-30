@@ -213,6 +213,13 @@ public final class SpringAiChatServiceFactory {
 				"Azure OpenAI deployment name is required. Configure it under Tool Options > Ghidra Copilot.");
 		String modelName = trimToNull(settings.azureModel());
 
+		if (settings.azureUsesResponsesApi()) {
+			// Responses API: required for models that reject function tools on /chat/completions.
+			ChatModel responsesModel = new AzureResponsesChatModel(endpoint, apiKey, deployment,
+				settings.azureReasoningEffort());
+			return new ProviderModelContext(responsesModel, modelName, deployment, modelName);
+		}
+
 		OpenAIClientBuilder clientBuilder = new OpenAIClientBuilder()
 				.credential(new AzureKeyCredential(apiKey))
 				.endpoint(endpoint);

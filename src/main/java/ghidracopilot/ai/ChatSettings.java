@@ -16,6 +16,8 @@ public final class ChatSettings {
 	private final String azureEndpoint;
 	private final String azureDeployment;
 	private final String azureModel;
+	private final String azureApi;
+	private final String azureReasoningEffort;
 
 	private final String anthropicApiKey;
 	private final String anthropicModel;
@@ -35,6 +37,8 @@ public final class ChatSettings {
 		this.azureEndpoint = builder.azureEndpoint;
 		this.azureDeployment = builder.azureDeployment;
 		this.azureModel = builder.azureModel;
+		this.azureApi = builder.azureApi;
+		this.azureReasoningEffort = builder.azureReasoningEffort;
 		this.anthropicApiKey = builder.anthropicApiKey;
 		this.anthropicModel = builder.anthropicModel;
 		this.ollamaBaseUrl = builder.ollamaBaseUrl;
@@ -78,6 +82,20 @@ public final class ChatSettings {
 		return azureModel;
 	}
 
+	/** "responses" to use the Azure Responses API; anything else uses chat completions. */
+	public String azureApi() {
+		return azureApi;
+	}
+
+	/** Optional reasoning effort for the Responses API (low/medium/high/xhigh), blank = model default. */
+	public String azureReasoningEffort() {
+		return azureReasoningEffort;
+	}
+
+	public boolean azureUsesResponsesApi() {
+		return azureApi != null && azureApi.trim().equalsIgnoreCase("responses");
+	}
+
 	public String anthropicApiKey() {
 		return anthropicApiKey;
 	}
@@ -115,6 +133,8 @@ public final class ChatSettings {
 		private String azureEndpoint;
 		private String azureDeployment;
 		private String azureModel;
+		private String azureApi;
+		private String azureReasoningEffort;
 
 		private String anthropicApiKey;
 		private String anthropicModel;
@@ -172,6 +192,16 @@ public final class ChatSettings {
 
 		public Builder azureModel(String azureModel) {
 			this.azureModel = azureModel;
+			return this;
+		}
+
+		public Builder azureApi(String azureApi) {
+			this.azureApi = azureApi;
+			return this;
+		}
+
+		public Builder azureReasoningEffort(String azureReasoningEffort) {
+			this.azureReasoningEffort = azureReasoningEffort;
 			return this;
 		}
 

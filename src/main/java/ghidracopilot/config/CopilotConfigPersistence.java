@@ -95,6 +95,11 @@ public final class CopilotConfigPersistence {
 			valueOrEmpty(options.getString(OPTION_AZURE_DEPLOYMENT, "")));
 		properties.setProperty(OPTION_AZURE_MODEL,
 			valueOrEmpty(options.getString(OPTION_AZURE_MODEL, "")));
+		properties.setProperty(CopilotOptions.OPTION_AZURE_API,
+			valueOrDefault(options.getString(CopilotOptions.OPTION_AZURE_API, CopilotOptions.DEFAULT_AZURE_API),
+				CopilotOptions.DEFAULT_AZURE_API));
+		properties.setProperty(CopilotOptions.OPTION_AZURE_REASONING_EFFORT,
+			valueOrEmpty(options.getString(CopilotOptions.OPTION_AZURE_REASONING_EFFORT, "")));
 		properties.setProperty(OPTION_ANTHROPIC_API_KEY,
 			valueOrEmpty(options.getString(OPTION_ANTHROPIC_API_KEY, "")));
 		properties.setProperty(OPTION_ANTHROPIC_MODEL,

@@ -181,6 +181,10 @@ public class GhidraCopilotPlugin extends ProgramPlugin implements OptionsChangeL
 		String azureEndpointDefault = persistedDefaults.getProperty(OPTION_AZURE_ENDPOINT, "");
 		String azureDeploymentDefault = persistedDefaults.getProperty(OPTION_AZURE_DEPLOYMENT, "");
 		String azureModelDefault = persistedDefaults.getProperty(OPTION_AZURE_MODEL, "");
+		String azureApiDefault =
+			persistedDefaults.getProperty(CopilotOptions.OPTION_AZURE_API, CopilotOptions.DEFAULT_AZURE_API);
+		String azureReasoningEffortDefault =
+			persistedDefaults.getProperty(CopilotOptions.OPTION_AZURE_REASONING_EFFORT, "");
 		String anthropicApiKeyDefault = persistedDefaults.getProperty(OPTION_ANTHROPIC_API_KEY, "");
 		String anthropicModelDefault = persistedDefaults.getProperty(OPTION_ANTHROPIC_MODEL, DEFAULT_ANTHROPIC_MODEL);
 		String ollamaBaseUrlDefault =
@@ -207,6 +211,14 @@ public class GhidraCopilotPlugin extends ProgramPlugin implements OptionsChangeL
 			"Azure OpenAI deployment name.");
 		options.registerOption(OPTION_AZURE_MODEL, OptionType.STRING_TYPE, azureModelDefault, null,
 			"Optional Azure OpenAI model identifier.");
+		options.registerOption(CopilotOptions.OPTION_AZURE_API, OptionType.STRING_TYPE, azureApiDefault, null,
+			"Azure OpenAI API to call: 'chat-completions' (default) or 'responses'. Use 'responses' for models "
+				+ "that only support function tools through the Responses API (e.g. gpt-6.2-astra). "
+				+ "With 'responses', the endpoint may be the resource URL (https://<name>.openai.azure.com/) "
+				+ "or a full .../openai/v1/responses URL.");
+		options.registerOption(CopilotOptions.OPTION_AZURE_REASONING_EFFORT, OptionType.STRING_TYPE,
+			azureReasoningEffortDefault, null,
+			"Optional reasoning effort for the Responses API (low, medium, high, xhigh). Blank uses the model default.");
 
 		options.registerOption(OPTION_ANTHROPIC_API_KEY, OptionType.STRING_TYPE, anthropicApiKeyDefault, null,
 			"Anthropic API key.");
@@ -1010,6 +1022,8 @@ public class GhidraCopilotPlugin extends ProgramPlugin implements OptionsChangeL
 				.azureEndpoint(toolOptions.getString(OPTION_AZURE_ENDPOINT, ""))
 				.azureDeployment(toolOptions.getString(OPTION_AZURE_DEPLOYMENT, ""))
 				.azureModel(toolOptions.getString(OPTION_AZURE_MODEL, ""))
+				.azureApi(toolOptions.getString(CopilotOptions.OPTION_AZURE_API, CopilotOptions.DEFAULT_AZURE_API))
+				.azureReasoningEffort(toolOptions.getString(CopilotOptions.OPTION_AZURE_REASONING_EFFORT, ""))
 				.anthropicApiKey(toolOptions.getString(OPTION_ANTHROPIC_API_KEY, ""))
 				.anthropicModel(toolOptions.getString(OPTION_ANTHROPIC_MODEL, DEFAULT_ANTHROPIC_MODEL))
 				.ollamaBaseUrl(toolOptions.getString(OPTION_OLLAMA_BASE_URL, DEFAULT_OLLAMA_BASE_URL))
