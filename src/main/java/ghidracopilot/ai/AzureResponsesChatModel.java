@@ -85,6 +85,8 @@ public class AzureResponsesChatModel implements ChatModel {
 			HttpClient.newBuilder()
 					.connectTimeout(CONNECT_TIMEOUT)
 					.proxy(ProxySelector.getDefault())
+					// Ghidra's default SSLContext may lack Azure's roots; use JDK + OS trust.
+					.sslContext(JdkTrustSslContext.create())
 					.build());
 	}
 
